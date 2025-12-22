@@ -36,7 +36,7 @@ const GuiLayout = () => (
         This inner container centers your content and prevents it from becoming too wide on large screens.
         All your sections go inside this div.
       */}
-      <div className=" mx-auto">
+      <div className="">
         <Hero />
         <About />
         <Experiences />

@@ -16,25 +16,25 @@ type ExperienceItem = {
 
 const experiencesData: ExperienceItem[] = [
     {
-    date: "October 2025 - Present",
+    date: "October 2025 - November 2025",
 
-    title: "Software Engineer",
+    title: "Full Stack Developer Intern",
     company: "Aarish Technology",
     description:
-      "Contributing to the development of an advanced browser-based simulation platform, focusing on modern UI creation, feature integration, and performance optimization. Collaborated closely with senior engineers and product designers to translate Figma designs into responsive interfaces. Responsible for fixing layout and functionality issues, implementing interactive components, and improving user experience across multiple panels. Also assisted in system setup, debugging environment issues, and ensuring smooth local deployment.",
+      "Worked on building and improving production-level features across the stack. Redesigned major UI flows, fixed rendering issues, and delivered polished, usable screens end-to-end in React + TypeScript. Created and optimized REST APIs, designed ORM schemas, handled database migrations, and built stable relations for smooth data flow. Implemented 3D-based features including 360° video support, object placement, visibility logic, and automation scripts for video generation and ensured everything worked seamlessly between frontend and backend.",
     skills: [ "React.js",
     "TypeScript",
     "Tailwind CSS",
     "UI Development",
     "Debugging",
     "Performance Optimization",
-    "Figma to Code Implementation",
-    "Cross-functional Collaboration",
+    "REST APIs",
+    "Prisma",
     "Linux (Ubuntu)",
     "Version Control (Git)"],
   },
   {
-    date: "September 2023 - Present",
+    date: "August 2023 - September 2025",
 
     title: "Co-founder",
     company: "SHEvolution",
@@ -43,7 +43,7 @@ const experiencesData: ExperienceItem[] = [
     skills: ["Community Building", "Tech Mentorship", "Leadership", "STEM Empowerment"],
   },
   {
-    date: "July 2022 - September 2024",
+    date: "May 2022 - August 2024",
 
     title: "Core Team Member",
     company: "Google Developer Students Club",
