@@ -7,17 +7,17 @@ import type { KeyboardEvent } from 'react';
 
 const cliExperiences = [
   {
-    date: "October 2025 - Present",
-    title: "Software Engineer",
+    date: "October 2025 - November 2025",
+    title: "Full Stack Developer Intern",
     company: "Aarish Technologies",
   },
   {
-    date: "September 2023 - Present",
+    date: "August 2023 - September 2025",
     title: "Co-Founder",
     company: "SHEvolution",
   },
   {
-    date: "July 2022 - September 2024",
+    date: "May 2022 - August 2024",
     title: "Core Team Member",
     company: "Google Developer Students Club",
   }
@@ -121,12 +121,12 @@ const Terminal = () => {
          )
         break;
       case 'get-github':
-        output = <p>Navigating to GitHub... <a href="https://github.com/your-username" target="_blank" className="underline">https://github.com/your-username</a></p>;
-        window.open('https://github.com/your-username', '_blank');
+        output = <p>Navigating to GitHub... <a href="https://github.com/Devleena2003" target="_blank" className="underline">https://github.com/your-username</a></p>;
+        window.open('https://github.com/Devleena2003', '_blank');
         break;
       case 'get-linkedin':
-        output = <p>Navigating to LinkedIn... <a href="https://linkedin.com/in/your-username" target="_blank" className="underline">https://linkedin.com/in/your-username</a></p>;
-        window.open('https://linkedin.com/in/your-username', '_blank');
+        output = <p>Navigating to LinkedIn... <a href="https://www.linkedin.com/in/devleenadas/" target="_blank" className="underline">https://linkedin.com/in/your-username</a></p>;
+        window.open('https://www.linkedin.com/in/devleenadas/', '_blank');
         break;
       case 'clear':
         setHistory([]);
