@@ -36,6 +36,20 @@ const categoryIcons: { [key in ProjectCategory]: React.ComponentType<LucideProps
 
 // Your project data - no more `isFeatured` flag
 const projectsData: Project[] = [
+    {
+    title: "Vibe",
+    description: "This project is a Next.js application that empowers users to generate code using AI prompts, experiment with it in a browser-based sandbox, persist workspaces, and deploy projects.",
+    tech: ["OpenAI","NextJS", "Convex", "Sandpack-react","Google OAuth","GitHub API"],
+    image: "/Vibe.png",
+    category: "Web App",
+  },
+    {
+    title: "Kanvas",
+    description: "A full-stack collaborative expense splitting app.",
+    tech: ["TypeScript","NextJS", "Liveblocks","Convex", "Clerk","TailwindCSS","Shadcn UI","Zustand"],
+    image: "/Kanvas.png",
+    category: "Web App",
+  },
   {
     title: "Depth-Aware Image Captioning – Multimodal AI Caption Generator",
     description: "Generates detailed image captions using depth estimation and vision-language models.",
@@ -43,6 +57,14 @@ const projectsData: Project[] = [
     image: "/depth.png",
     category: "Web App", // It's now just a Web App
   },
+   {
+    title: "Splitr",
+    description: "A full-stack collaborative expense splitting app focusing on production grade pattern.",
+    tech: ["NextJS", "Convex", "Clerk","Inngest","TailwindCSS","Shadcn UI"],
+    image: "/splitr.png",
+    category: "Web App",
+  },
+     
   {
     title: "AccessRide – An Accessibility-Focused Ride Booking App",
     description: "A React Native app designed to provide inclusive and user-friendly transportation for people with disabilities.",
@@ -50,14 +72,7 @@ const projectsData: Project[] = [
     image: "/location.png",
     category: "Mobile App",
   },
-     {
-    title: "Splitr",
-    description: "A full-stack collaborative expense splitting app.",
-    tech: ["NextJS", "Convex", "Inngest","TailwindCSS","Shadcn UI"],
-    image: "/splitr.png",
-    category: "Web App",
-  },
-        {
+       {
     title: "AI Resume Analyzer",
     description: "An AI-powered Resume Analyzer.Upload candidate resumes, and use AI to automatically evaluate that match job requirements. ",
     tech: ["ReactJS", "TypeScript", "PuterJS", "React Router","TailwindCSS","Zustand","Claude AI"],
@@ -78,6 +93,14 @@ const projectsData: Project[] = [
     image: "/merngpt.png",
     category: "AI/ML",
   },
+   {
+    title: "Zephyr",
+    description: "A customer service chatbot using NLP to understand and respond to user queries.",
+    tech: [ "ReactJS","Vite","TailwindCSS","Framer Motion"],
+    image: "/Zephyr.png",
+    category: "AI/ML",
+  }
+ 
  
 ];
 

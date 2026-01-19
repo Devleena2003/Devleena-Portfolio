@@ -23,14 +23,14 @@ const experiencesData: ExperienceItem[] = [
     description:
       "Worked on building and improving production-level features across the stack. Redesigned major UI flows, fixed rendering issues, and delivered polished, usable screens end-to-end in React + TypeScript. Created and optimized REST APIs, designed ORM schemas, handled database migrations, and built stable relations for smooth data flow. Implemented 3D-based features including 360° video support, object placement, visibility logic, and automation scripts for video generation and ensured everything worked seamlessly between frontend and backend.",
     skills: [ "React.js",
-    "TypeScript",
+    "TypeScript", "Python","NodeJS",
     "Tailwind CSS",
     "UI Development",
     "Debugging",
     "Performance Optimization",
     "REST APIs",
     "Prisma",
-    "Linux (Ubuntu)",
+    
     "Version Control (Git)"],
   },
   {

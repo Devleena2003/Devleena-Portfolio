@@ -25,19 +25,51 @@ const cliExperiences = [
 ];
 
 const cliProjects = [
-  { title: "ByDeWay", tech: "Python, Gradio, Kosmos-2, Depth Anything V2, GQA" },
-  { title: "Accessride", tech: "React Native, Expo, Firebase" },
-  { title: "Reloop", tech: "Reactjs, Nodejs, Express, MongoDB, Machine Learning" },
-  { title: "MERNgpt", tech: "OpenAI, MongoDB, ReactJS, TailwindCSS" },
+  {
+    title: "Vibe",
+    tech: "OpenAI, NextJS, Convex, Sandpack-react, Google OAuth, GitHub API",
+  },
+  {
+    title: "Kanvas",
+    tech: "TypeScript, NextJS, Liveblocks, Convex, Clerk, TailwindCSS, Shadcn UI, Zustand",
+  },
+  {
+    title: "Depth-Aware Image Captioning",
+    tech: "Python, Gradio, Depth Anything V2, GQA, Kosmos-2, Hugging Face Transformers",
+  },
+  {
+    title: "Splitr",
+    tech: "NextJS, Convex, Clerk, Inngest, TailwindCSS, Shadcn UI",
+  },
+  {
+    title: "AccessRide",
+    tech: "React Native, Expo, Firebase, Google Maps API",
+  },
+  {
+    title: "AI Resume Analyzer",
+    tech: "ReactJS, TypeScript, PuterJS, React Router, TailwindCSS, Zustand, Claude AI",
+  },
+  {
+    title: "Reloop",
+    tech: "React.js, Node.js, Express, MongoDB, Machine Learning, Chart.js",
+  },
+  {
+    title: "MERNgpt-AI Chatbot",
+    tech: "OpenAI, MongoDB, ReactJS, TailwindCSS",
+  },
+  {
+    title: "Zephyr",
+    tech: "ReactJS, Vite, TailwindCSS, Framer Motion",
+  },
 ];
 
 const cliSkills = [
     { category: "Languages", skills: "Python, JavaScript, TypeScript,C++, SQL" },
-    { category: "Web Dev", skills: "React, Node.js, Express, TailwindCSS, Bootstrap, FastAPI" },
+    { category: "Web Dev", skills: "React, NextJS, Node.js, Express, TailwindCSS, Bootstrap, FastAPI" },
     { category: "App Dev", skills: "React Native, Expo" },
-    { category: "Tools", skills: "Git, GitHub, GenAI, MCP, Postman,Vite,Figma,AdobeXD" },
-    { category: "Databases", skills: "MongoDB, MySQL, Firebase, PostgreSQL" },
-    { category: "AI/ML", skills: "TensorFlow, Pandas, NumPy, Keras" },
+    { category: "Tools", skills: "Git, GitHub, GenAI, MCP, n8n, Postman,Vite,Figma,AdobeXD" },
+    { category: "Databases", skills: "MongoDB, MySQL, Firebase, Prisma, PostgreSQL" },
+    { category: "AI/ML", skills: "TensorFlow, Pandas, NumPy" },
 ];
 
 const commands: { [key: string]: string } = {
@@ -121,11 +153,11 @@ const Terminal = () => {
          )
         break;
       case 'get-github':
-        output = <p>Navigating to GitHub... <a href="https://github.com/Devleena2003" target="_blank" className="underline">https://github.com/your-username</a></p>;
+        output = <p>Navigating to GitHub... <a href="https://github.com/Devleena2003" target="_blank" className="underline">https://github.com/Devleena2003</a></p>;
         window.open('https://github.com/Devleena2003', '_blank');
         break;
       case 'get-linkedin':
-        output = <p>Navigating to LinkedIn... <a href="https://www.linkedin.com/in/devleenadas/" target="_blank" className="underline">https://linkedin.com/in/your-username</a></p>;
+        output = <p>Navigating to LinkedIn... <a href="https://www.linkedin.com/in/devleenadas/" target="_blank" className="underline">https://www.linkedin.com/in/devleenadas/</a></p>;
         window.open('https://www.linkedin.com/in/devleenadas/', '_blank');
         break;
       case 'clear':

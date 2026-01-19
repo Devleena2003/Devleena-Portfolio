@@ -48,7 +48,7 @@ const Hero = () => {
           </p>
           <div className="mt-10">
 
-            <a href="/Devleena_Das_CV_2025.pdf" download>
+            <a href="/CV.pdf" download>
 
           
               <Button
