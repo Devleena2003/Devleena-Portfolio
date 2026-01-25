@@ -42,13 +42,15 @@ const projectsData: Project[] = [
     tech: ["OpenAI","NextJS", "Convex", "Sandpack-react","Google OAuth","GitHub API"],
     image: "/Vibe.png",
     category: "Web App",
+    link: "https://github.com/Devleena2003/Vibe"
   },
     {
     title: "Kanvas",
     description: "A full-stack collaborative expense splitting app.",
     tech: ["TypeScript","NextJS", "Liveblocks","Convex", "Clerk","TailwindCSS","Shadcn UI","Zustand"],
     image: "/Kanvas.png",
-    category: "Web App",
+      category: "Web App",
+    link:"https://github.com/Devleena2003/Kanvas"
   },
   {
     title: "Depth-Aware Image Captioning – Multimodal AI Caption Generator",
@@ -56,13 +58,15 @@ const projectsData: Project[] = [
     tech: ["Python", "Gradio", "Depth Anything V2","GQA", "Kosmos-2", "Hugging Face Transformers"],
     image: "/depth.png",
     category: "Web App", // It's now just a Web App
+    link:"https://arxiv.org/abs/2507.08679"
   },
    {
     title: "Splitr",
     description: "A full-stack collaborative expense splitting app focusing on production grade pattern.",
     tech: ["NextJS", "Convex", "Clerk","Inngest","TailwindCSS","Shadcn UI"],
     image: "/splitr.png",
-    category: "Web App",
+     category: "Web App",
+    link:"https://splitr-azure.vercel.app"
   },
      
   {
@@ -71,20 +75,23 @@ const projectsData: Project[] = [
     tech: ["React Native", "Expo", "Firebase", "Google Maps API"],
     image: "/location.png",
     category: "Mobile App",
+    link:"https://github.com/Devleena2003/AccessRide_inDrive"
   },
        {
     title: "AI Resume Analyzer",
     description: "An AI-powered Resume Analyzer.Upload candidate resumes, and use AI to automatically evaluate that match job requirements. ",
     tech: ["ReactJS", "TypeScript", "PuterJS", "React Router","TailwindCSS","Zustand","Claude AI"],
     image: "/resumind.png",
-    category: "AI/ML",
+         category: "AI/ML",
+    link:"https://github.com/Devleena2003/AI-Resume-Analyzer"
   },
   {
     title: "Reloop – A Reverse Logistics Optimization Platform",
     description: "An intelligent system to manage, track, and analyze product return/exchange patterns.",
     tech: ["React.js", "Node.js", "Express", "MongoDB", "Machine Learning", "Chart.js"],
     image: "/reloop.png",
-    category: "AI/ML"
+    category: "AI/ML",
+    link:"https://github.com/Devleena2003/Reloop"
   },
   {
     title: "MERNgpt-AI Chatbot",
@@ -92,13 +99,15 @@ const projectsData: Project[] = [
     tech: ["Open AI", "MongoDB", "ReactJS","TailwindCSS"],
     image: "/merngpt.png",
     category: "AI/ML",
+    link:"https://github.com/Devleena2003/MERN-gpt"
   },
    {
     title: "Zephyr",
     description: "A customer service chatbot using NLP to understand and respond to user queries.",
     tech: [ "ReactJS","Vite","TailwindCSS","Framer Motion"],
     image: "/Zephyr.png",
-    category: "AI/ML",
+     category: "AI/ML",
+    link:"https://zephyr-pc.in/"
   }
  
  
@@ -173,8 +182,14 @@ const Projects = () => {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="group relative bg-slate-800/50 rounded-lg overflow-hidden border border-slate-700 hover:border-purple-600 transition-all duration-300"
+              
             >
+               <a
+    href={project.link}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group relative block bg-slate-800/50 rounded-lg overflow-hidden border border-slate-700 hover:border-purple-600 transition-all duration-300"
+  >
               {/* The "Featured" badge is removed as it's no longer needed */}
               <div className="overflow-hidden">
                 <img
@@ -193,8 +208,10 @@ const Projects = () => {
                     </span>
                   ))}
                 </div>
-              </div>
+                </div>
+                  </a>
             </motion.div>
+          
           ))}
         </AnimatePresence>
       </motion.div>
