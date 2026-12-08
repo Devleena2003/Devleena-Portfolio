@@ -1,13 +1,14 @@
 // src/constants/index.ts
 import { Github, Linkedin, Mail, Twitter } from "lucide-react";
 
-// NAVIGATION_LINKS remains the same...
+// Section ids, in the order the sections appear on the page
 export const NAVIGATION_LINKS = [
-    "about",
+  "about",
   "experiences",
-  "skills",
   "projects",
+  "skills",
   "education",
+  "achievements",
   "contact",
 ];
 

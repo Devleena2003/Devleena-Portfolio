@@ -1,4 +1,5 @@
 // src/components/layout/BackgroundAnimation.tsx
+// Starfield behind the terminal window. Loaded lazily (CLI mode only).
 
 import { useCallback, useMemo } from "react";
 import Particles from "react-tsparticles";
@@ -13,26 +14,27 @@ const BackgroundAnimation = () => {
   }, []);
 
   // Memoize the options object to prevent unnecessary re-renders
-  const particlesOptions = useMemo(() => {
-    return {
+  const particlesOptions = useMemo(
+    () => ({
       preset: "stars",
-      background: {
-        // This will be the background color of the canvas
-        color: {
-          value: "#fff", // A dark color similar to slate-900
-        },
+      background: { color: { value: "transparent" } },
+      // Stay inside the parent instead of covering the whole window
+      fullScreen: { enable: false },
+      fpsLimit: 30,
+      particles: {
+        number: { value: 60 },
+        color: { value: "#bca9ff" },
+        size: { value: { min: 0.5, max: 1.8 } },
+        move: { speed: 0.15 },
       },
-      // This is crucial for placing the animation behind all other content
-      fullScreen: {
-        enable: true,
-        zIndex: -1,
-      },
-    };
-  }, []);
+    }),
+    []
+  );
 
   return (
     <Particles
       id="tsparticles"
+      className="pointer-events-none absolute inset-0"
       init={particlesInit}
       options={particlesOptions}
     />
