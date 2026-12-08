@@ -2,13 +2,21 @@
 
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import { motion } from "framer-motion";
-import { Phone, Mail, Linkedin, Send, Loader2, CheckCircle, AlertTriangle } from "lucide-react";
+import { Phone, Mail, Linkedin, Send, Loader2, CheckCircle, AlertTriangle, ArrowUp, ArrowUpRight } from "lucide-react";
 import { Input } from "../../components/ui/input";
 import { Textarea } from "../../components/ui/textarea";
-import { Button } from "../../components/ui/button";
 import { Label } from "../../components/ui/label";
-import profileImage from "../../../src/assets/profile.jpg"; 
+import Section, { Reveal } from "../layout/Section";
+import SocialLinks from "../layout/SocialLinks";
+import { PROFILE } from "../../data/profile";
+import profileImage from "../../assets/profile.jpg";
+
+const contactLinks = [
+  { icon: Phone, label: PROFILE.phone, href: "tel:+91798041XXXX" },
+  { icon: Mail, label: PROFILE.email, href: `mailto:${PROFILE.email}` },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/devleenadas/", external: true },
+];
+
 const Contact = () => {
   const [formData, setFormData] = useState({ from_name: '', from_email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -47,90 +55,97 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24">
-      <h2 className="text-center text-5xl mb-10 md:text-7xl font-bold bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">Contact</h2>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        
+    <Section id="contact" title="Contact" night>
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         {/* Left Side: Contact Card */}
-        <motion.div 
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative p-8 rounded-lg border border-slate-700 bg-slate-800/40 backdrop-blur-sm shadow-lg overflow-hidden"
-        >
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <img 
-              src={profileImage} // IMPORTANT: Add your profile picture path here
-              alt="Devleena" 
-              className="w-24 h-24 rounded-full mb-4 border-2 border-purple-400" 
+        <Reveal>
+          <div className="flex items-center gap-4">
+            <img
+              src={profileImage}
+              alt="Devleena"
+              width={80}
+              height={80}
+              loading="lazy"
+              className="size-20 rounded-full border-2 border-lime object-cover object-[50%_25%]"
             />
-            <h3 className="text-2xl font-bold text-white">Devleena Das</h3>
-            <p className="text-slate-400">Software Engineer</p>
-            
-            <div className="space-y-4 mt-8 w-full">
-              <a href="tel:+91798041XXXX" className="flex items-center gap-3 text-slate-300 hover:text-purple-400 transition-colors">
-                <Phone size={20} className="text-purple-400" /> +91 798041XXXX
-              </a>
-              <a href="mailto:devleena2003@gmail.com" className="flex items-center gap-3 text-slate-300 hover:text-purple-400 transition-colors">
-                <Mail size={20} className="text-purple-400" /> devleena2003@gmail.com
-              </a>
-              <a href="https://linkedin.com/in/your-linkedin" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-300 hover:text-purple-400 transition-colors">
-                <Linkedin size={20} className="text-purple-400" /> LinkedIn
-              </a>
+            <div>
+              <h3 className="text-2xl font-bold tracking-tight">Devleena Das</h3>
+              <p className="text-subtle">Software Engineer</p>
             </div>
           </div>
-          {/* The gradient border at the bottom */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-        </motion.div>
+
+          <ul className="mt-10 border-t border-line">
+            {contactLinks.map(({ icon: Icon, label, href, external }) => (
+              <li key={href} className="border-b border-line">
+                <a
+                  href={href}
+                  {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                  className="group flex items-center gap-4 py-5 text-base font-medium break-all transition-colors hover:text-lime sm:text-xl"
+                >
+                  <Icon className="size-5 shrink-0 text-brand" aria-hidden />
+                  {label}
+                  <ArrowUpRight
+                    className="ml-auto size-5 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                    aria-hidden
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
 
         {/* Right Side: Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <Label htmlFor="from_name" className="text-slate-300">Your Name</Label>
-              <Input id="from_name" name="from_name" type="text" placeholder="John Doe" required value={formData.from_name} onChange={handleInputChange} className="mt-2 bg-slate-800 border-slate-700 focus:ring-purple-500" />
+        <Reveal delay={0.1}>
+          <form onSubmit={handleSubmit} className="space-y-5 rounded-md border border-line bg-surface p-5 sm:p-8">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="from_name" className="eyebrow">Your Name</Label>
+                <Input id="from_name" name="from_name" type="text" autoComplete="name" placeholder="John Doe" required value={formData.from_name} onChange={handleInputChange} className="field h-11" />
+              </div>
+              <div>
+                <Label htmlFor="from_email" className="eyebrow">Your Email</Label>
+                <Input id="from_email" name="from_email" type="email" autoComplete="email" placeholder="john.doe@example.com" required value={formData.from_email} onChange={handleInputChange} className="field h-11" />
+              </div>
             </div>
             <div>
-              <Label htmlFor="from_email" className="text-slate-300">Your Email</Label>
-              <Input id="from_email" name="from_email" type="email" placeholder="john.doe@example.com" required value={formData.from_email} onChange={handleInputChange} className="mt-2 bg-slate-800 border-slate-700 focus:ring-purple-500" />
-            </div>
-            <div>
-              <Label htmlFor="message" className="text-slate-300">Your Message</Label>
-              <Textarea id="message" name="message" placeholder="Your feedback or message..." required rows={50} value={formData.message} onChange={handleInputChange} className="mt-2 bg-slate-800 border-slate-700 focus:ring-purple-500" />
+              <Label htmlFor="message" className="eyebrow">Your Message</Label>
+              <Textarea id="message" name="message" placeholder="Your feedback or message..." required rows={6} value={formData.message} onChange={handleInputChange} className="field min-h-40" />
             </div>
             <div className="flex flex-col items-start gap-4">
-               <Button type="submit" disabled={status === 'loading'} className="w-full md:w-auto bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center group bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600">
-    {status === 'loading' ? (
-        <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <span>Sending...</span>
-        </>
-    ) : (
-        <>
-            <span>Send Message</span>
-            <Send className="ml-2 h-4 w-4" />
-        </>
-    )}
-</Button>          
-              {status !== 'idle' && (
-                <div className={`flex items-center gap-2 text-sm ${status === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+              <button type="submit" disabled={status === 'loading'} className="btn btn-accent w-full sm:w-auto">
+                {status === 'loading' ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send className="size-4" aria-hidden />
+                  </>
+                )}
+              </button>
+              <div role="status">
+                {status !== 'idle' && status !== 'loading' && (
+                  <p className={`flex items-center gap-2 text-sm ${status === 'success' ? 'text-lime' : 'text-[#ff9d8a]'}`}>
                     {status === 'success' && <CheckCircle size={16} />}
                     {status === 'error' && <AlertTriangle size={16} />}
                     <span>{statusMessage}</span>
-                </div>
-              )}
+                  </p>
+                )}
+              </div>
             </div>
           </form>
-        </motion.div>
+        </Reveal>
       </div>
-    </section>
+
+      <footer className="mt-20 pb-16 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <SocialLinks />
+        <a href="#home" aria-label="Back to top" className="inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-line transition-colors hover:border-lime hover:text-lime">
+          <ArrowUp className="size-4" aria-hidden />
+        </a>
+      </footer>
+    </Section>
   );
 };
 

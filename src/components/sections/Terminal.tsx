@@ -1,6 +1,9 @@
 // src/components/cli/Terminal.tsx
-import { useState, useRef, useEffect } from 'react';
-import type { KeyboardEvent } from 'react';
+import { lazy, Suspense, useState, useRef, useEffect } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
+import { useReducedMotion } from 'framer-motion';
+
+const BackgroundAnimation = lazy(() => import('../layout/Bg'));
 
 // --- DATA IS NOW HARDCODED INSIDE THIS FILE ---
 // This makes the Terminal component fully self-contained.
@@ -83,27 +86,65 @@ const commands: { [key: string]: string } = {
   clear: 'Clear the terminal screen',
 };
 
-// --- NO OTHER CHANGES ARE NEEDED BELOW THIS LINE ---
+const Prompt = () => (
+  <span className="whitespace-nowrap">
+    <span className="font-bold text-lime">devleena@portfolio</span>
+    <span className="text-subtle">:</span>
+    <span className="text-brand">~</span>
+    <span className="text-subtle">$</span>
+  </span>
+);
+
+// The command word is highlighted according to whether the shell knows it
+const Echo = ({ command }: { command: string }) => {
+  const [cmd, ...args] = command.trim().split(' ');
+  const known = cmd.toLowerCase() in commands;
+  return (
+    <p className="mt-4 break-all">
+      <Prompt />{' '}
+      <span className={known ? 'font-bold' : 'text-[#ff9d8a]'}>{cmd}</span>
+      {args.length > 0 && <span className="text-soft"> {args.join(' ')}</span>}
+    </p>
+  );
+};
+
+const welcome: ReactNode[] = [
+  <p className="term-type">Welcome to Devleena's Portfolio Terminal! 🖋️</p>,
+  <p className="term-type text-soft [animation-delay:0.5s]">Type "help" to see available commands.</p>,
+];
 
 const Terminal = () => {
   const [input, setInput] = useState('');
-  const [history, setHistory] = useState<React.ReactNode[]>([]);
+  const [caret, setCaret] = useState(0);
+  const [focused, setFocused] = useState(false);
+  const [history, setHistory] = useState<ReactNode[]>(welcome);
+  const [entered, setEntered] = useState<string[]>([]);
+  const [recall, setRecall] = useState<number | null>(null);
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const processCommand = (command: string) => {
+    if (!command.trim()) {
+      setHistory((prev) => [...prev, <Echo command="" />]);
+      return;
+    }
+    setEntered((prev) => [...prev, command]);
+
     const [cmd] = command.trim().split(' ');
-    let output: React.ReactNode = '';
+    let output: ReactNode = '';
 
     switch (cmd.toLowerCase()) {
       case 'help':
         output = (
           <div>
             <p className="mb-2">Available Commands:</p>
-            <ul className="list-disc list-inside">
+            <ul>
               {Object.entries(commands).map(([key, value]) => (
-                <li key={key}>
-                  <span className="text-purple-400">{key}</span> - {value}
+                <li key={key} className="sm:grid sm:grid-cols-[10rem_1fr]">
+                  <span className="font-bold text-lime">{key}</span>
+                  <span className="sr-only"> - </span>
+                  <span className="block text-soft">{value}</span>
                 </li>
               ))}
             </ul>
@@ -123,7 +164,7 @@ const Terminal = () => {
           <div>
             {cliExperiences.map((exp, i) => (
               <div key={i} className="mb-2">
-                <p><span className="text-purple-400">{exp.title}</span> @ {exp.company} ({exp.date})</p>
+                <p><span className="font-bold text-brand">{exp.title}</span> @ {exp.company} ({exp.date})</p>
               </div>
             ))}
           </div>
@@ -134,7 +175,7 @@ const Terminal = () => {
           <div>
             {cliProjects.map((proj, i) => (
               <div key={i} className="mb-1">
-                <p>- <span className="text-purple-400">{proj.title}</span> [{proj.tech}]</p>
+                <p>- <span className="font-bold text-brand">{proj.title}</span> [{proj.tech}]</p>
               </div>
             ))}
           </div>
@@ -145,7 +186,7 @@ const Terminal = () => {
            <div>
             {cliSkills.map((cat, i) => (
               <div key={i} className="mb-2">
-                <p className="text-purple-400">{cat.category}:</p>
+                <p className="font-bold text-brand">{cat.category}:</p>
                 <p>{cat.skills}</p>
               </div>
             ))}
@@ -153,80 +194,150 @@ const Terminal = () => {
          )
         break;
       case 'get-github':
-        output = <p>Navigating to GitHub... <a href="https://github.com/Devleena2003" target="_blank" className="underline">https://github.com/Devleena2003</a></p>;
+        output = <p>Navigating to GitHub... <a href="https://github.com/Devleena2003" target="_blank" rel="noopener noreferrer" className="break-all text-lime underline underline-offset-4">https://github.com/Devleena2003</a></p>;
         window.open('https://github.com/Devleena2003', '_blank');
         break;
       case 'get-linkedin':
-        output = <p>Navigating to LinkedIn... <a href="https://www.linkedin.com/in/devleenadas/" target="_blank" className="underline">https://www.linkedin.com/in/devleenadas/</a></p>;
+        output = <p>Navigating to LinkedIn... <a href="https://www.linkedin.com/in/devleenadas/" target="_blank" rel="noopener noreferrer" className="break-all text-lime underline underline-offset-4">https://www.linkedin.com/in/devleenadas/</a></p>;
         window.open('https://www.linkedin.com/in/devleenadas/', '_blank');
         break;
       case 'clear':
         setHistory([]);
         return;
       default:
-        output = <p>Command not found: {cmd}. Type 'help' to see all available commands.</p>;
+        output = <p className="text-[#ff9d8a]">Command not found: {cmd}. Type 'help' to see all available commands.</p>;
     }
 
-    const newHistory = [
-      ...history,
-      <p><span className="text-purple-400">devleena@portfolio</span>:~$ {command}</p>,
-      <div>{output}</div>,
-    ];
-    setHistory(newHistory);
+    setHistory((prev) => [
+      ...prev,
+      <Echo command={command} />,
+      <div className="term-rise mt-1">{output}</div>,
+    ]);
+  };
+
+  const replaceInput = (value: string) => {
+    setInput(value);
+    setCaret(value.length);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
       processCommand(input);
-      setInput('');
+      replaceInput('');
+      setRecall(null);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      // Walk through previously entered commands
+      e.preventDefault();
+      if (entered.length === 0) return;
+      const from = recall ?? entered.length;
+      const next = Math.max(0, Math.min(entered.length, from + (e.key === 'ArrowUp' ? -1 : 1)));
+      setRecall(next);
+      replaceInput(entered[next] ?? '');
+    } else if (e.key === 'Tab' && input && !e.shiftKey) {
+      const match = Object.keys(commands).find((c) => c.startsWith(input.toLowerCase()));
+      if (match && match !== input) {
+        e.preventDefault();
+        replaceInput(match);
+      }
     }
   };
 
   useEffect(() => {
     terminalRef.current?.scrollTo(0, terminalRef.current.scrollHeight);
-  }, [history]);
+  }, [history, input]);
 
   useEffect(() => {
-    setHistory([
-      <p>Welcome to Devleena's Portfolio Terminal! 🖋️</p>,
-      <p>Type "help" to see available commands.</p>,
-    ]);
     inputRef.current?.focus();
   }, []);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/70 backdrop-blur-sm z-50">
-      <div
-        className="w-full max-w-4xl h-[70vh] bg-[#2E2E2E] rounded-lg shadow-2xl flex flex-col font-mono"
-        onClick={() => inputRef.current?.focus()}
-      >
-        <div className="flex items-center p-3 bg-slate-700 rounded-t-lg border-b border-slate-600">
-          <div className="flex space-x-2">
-            <div className="w-3 h-3 rounded-full bg-red-500"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+    <main className="night relative flex h-[calc(100dvh-4rem)] flex-col items-center justify-center overflow-hidden bg-bg p-2 text-fg sm:p-6">
+      <h1 className="sr-only">Devleena Das, terminal mode</h1>
+      {!reduceMotion && (
+        <Suspense fallback={null}>
+          <BackgroundAnimation />
+        </Suspense>
+      )}
+
+      <div className="relative flex h-full max-h-[46rem] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-line bg-[#0f0919] font-mono shadow-[0_30px_80px_rgb(0_0_0/0.55)]">
+        <div className="grid grid-cols-[4rem_1fr] items-center border-b sm:grid-cols-[4rem_1fr_4rem] border-line bg-surface px-4 py-3">
+          <div className="flex gap-2" aria-hidden>
+            <span className="size-3 rounded-full bg-[#ff6b5e]" />
+            <span className="size-3 rounded-full bg-[#ffc53d]" />
+            <span className="size-3 rounded-full bg-lime" />
           </div>
-          <p className="flex-grow text-center text-sm text-slate-300">devleena@portfolio: ~/portfolio</p>
+          <p className="truncate text-center text-xs text-soft sm:text-sm">devleena@portfolio: ~/portfolio</p>
         </div>
-        <div ref={terminalRef} className="flex-grow p-4 overflow-y-auto text-slate-200 text-sm leading-relaxed">
-          {history.map((line, index) => <div key={index}>{line}</div>)}
-          <div className="flex items-center">
-            <span className="text-purple-400">devleena@portfolio</span>
-            <span className="text-slate-200">:~$</span>
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              className="flex-1 bg-transparent border-none outline-none text-slate-200 pl-2"
-              autoFocus
-            />
+
+        <div
+          ref={terminalRef}
+          onClick={() => {
+            // Don't steal focus while someone is selecting output to copy
+            if (!window.getSelection()?.toString()) inputRef.current?.focus();
+          }}
+          className="flex-1 overflow-y-auto overscroll-contain p-4 text-[13px] leading-relaxed [scrollbar-color:var(--line)_transparent] sm:p-6 sm:text-sm"
+        >
+          <div role="log" aria-live="polite">
+            {history.map((line, index) => <div key={index}>{line}</div>)}
           </div>
+
+          <label className="mt-4 flex items-start gap-2">
+            <Prompt />
+            <span className="relative min-w-0 flex-1">
+              <span className="block break-all whitespace-pre-wrap" aria-hidden>
+                {input.slice(0, caret)}
+                <span className={focused ? 'term-cursor term-cursor-focused' : 'inline-block min-w-[0.6em] outline outline-lime'}>
+                  {input[caret] ?? '\u00a0'}
+                </span>
+                {input.slice(caret + 1)}
+              </span>
+              {/* Real input sits on top, invisible, so typing and mobile keyboards behave natively */}
+              <input
+                ref={inputRef}
+                type="text"
+                aria-label="Terminal command"
+                value={input}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  setCaret(e.target.selectionStart ?? e.target.value.length);
+                }}
+                onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
+                onKeyDown={handleKeyDown}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                autoFocus
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="send"
+                className="absolute inset-0 w-full border-0 bg-transparent p-0 text-base text-transparent caret-transparent outline-none"
+              />
+            </span>
+          </label>
+        </div>
+
+        {/* Tap-to-run shortcuts, handy on touch screens */}
+        <div className="flex gap-2 overflow-x-auto border-t border-line bg-surface p-3 sm:flex-wrap" role="group" aria-label="Quick commands">
+          {Object.entries(commands).map(([name, description]) => (
+            <button
+              key={name}
+              type="button"
+              title={description}
+              onClick={() => {
+                processCommand(name);
+                replaceInput('');
+                setRecall(null);
+              }}
+              className="shrink-0 rounded border border-line px-2.5 py-1.5 text-xs text-soft transition-colors hover:border-lime hover:text-lime"
+            >
+              {name}
+            </button>
+          ))}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -1,16 +1,32 @@
-<!-- public/index.html -->
 <!doctype html>
-<html lang="en" class="dark"> <!-- Add class="dark" here for default dark mode -->
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpg" href="/profile.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Google Fonts: Poppins -->
+    <meta name="theme-color" content="#f2f0f7" />
+    <meta
+      name="description"
+      content="A full-stack developer and community builder passionate about crafting scalable tech solutions and empowering others through mentorship and collaboration."
+    />
+
+    <!-- Google Fonts: Bricolage Grotesque (display), Instrument Sans (text), JetBrains Mono (code) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+
+    <script>
+      // Apply the theme before first paint: saved choice first, otherwise the device setting
+      (function () {
+        var saved;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        if (saved === "night" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("night");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#150e22");
+        }
+      })();
+    </script>
+
     <title>Devleena Das</title>
   </head>
   <body>
